@@ -1,40 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  display: "swap",
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Talha Waheed | Flutter Architect & Software Engineer",
-  description: "Personal portfolio of Talha Waheed. Specializing in high-performance Flutter mobile apps, frontend architectures, and AI/ML system integrations.",
-  keywords: [
-    "Talha Waheed", 
-    "Flutter", 
-    "Flutter Architect", 
-    "Software Engineer", 
-    "Mobile Developer", 
-    "AI/ML Developer", 
-    "SmartCare AI", 
-    "Creative Engineer"
-  ],
-  authors: [{ name: "Talha Waheed" }],
-  openGraph: {
-    title: "Talha Waheed | Flutter Architect & Software Engineer",
-    description: "Personal portfolio of Talha Waheed. Specializing in high-performance Flutter mobile apps, frontend architectures, and AI/ML system integrations.",
-    type: "website",
-    locale: "en_US",
-    url: "https://talhawaheed.dev",
-  },
+  title: "Talha Waheed | AI/ML Engineer",
+  description: "Portfolio of Talha Waheed, Computer Science graduate specializing in AI/ML engineering, data analytics, and Android development.",
 };
 
 export default function RootLayout({
@@ -43,34 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`} style={{ scrollBehavior: 'smooth' }}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "name": "Talha Waheed",
-              "jobTitle": "Software Engineer & Flutter Developer",
-              "url": "https://talhawaheed.dev",
-              "sameAs": [
-                "https://github.com/Talha-Waheedd",
-                "https://www.linkedin.com/in/talha-waheedd/"
-              ],
-              "knowsAbout": [
-                "Flutter", 
-                "Dart", 
-                "Next.js", 
-                "AI/ML Development", 
-                "Software Engineering"
-              ]
-            })
-          }}
-        />
-      </head>
-      <body className="antialiased">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="antialiased bg-[#0d0d12] text-gray-200 selection:bg-cyan-500/30">
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

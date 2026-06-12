@@ -1,212 +1,37 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
 :root {
-  /* --- Dark Theme Tokens (Default) --- */
-  --bg-primary: #030712;      /* Ultra Dark Slate */
-  --bg-secondary: #0b0f19;    /* Card & Section Background */
-  --bg-tertiary: #111827;     /* Nested card elements */
-  
-  /* Text */
-  --text-primary: #f9fafb;    /* Off-white */
-  --text-secondary: #9ca3af;  /* Slate Gray */
-  --text-muted: #6b7280;      /* Dark Gray */
-  
-  /* Accents (Futuristic AI & Premium SaaS) */
-  --accent-cyan: #06b6d4;     /* Electric AI Cyan */
-  --accent-indigo: #6366f1;   /* SaaS Indigo */
-  --accent-purple: #a855f7;   /* Creative Violet */
-  --accent-cyan-glow: rgba(6, 182, 212, 0.15);
-  --accent-indigo-glow: rgba(99, 102, 241, 0.15);
-  --accent-purple-glow: rgba(168, 85, 247, 0.15);
-  
-  /* Glassmorphism */
-  --glass-bg: rgba(11, 15, 25, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.06);
-  --glass-blur: 16px;
-  
-  /* Fonts */
-  --font-header: var(--font-outfit), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
-  
-  /* Borders & Spacing */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-full: 9999px;
-  
-  --spacing-unit: 8px;
-  --grid-gap: 24px;
-  
-  --background: var(--bg-primary);
-  --foreground: var(--text-primary);
-}
-
-[data-theme="light"] {
-  /* --- Light Theme Tokens --- */
-  --bg-primary: #f8fafc;      /* Crisp Light Gray */
-  --bg-secondary: #ffffff;    /* Card Backgrounds */
-  --bg-tertiary: #f1f5f9;     /* Nested elements */
-  
-  /* Text */
-  --text-primary: #0f172a;    /* Deep Slate */
-  --text-secondary: #475569;  /* Slate Gray */
-  --text-muted: #94a3b8;      /* Light Gray */
-  
-  /* Accents */
-  --accent-cyan: #0891b2;
-  --accent-indigo: #4f46e5;
-  --accent-purple: #7c3aed;
-  --accent-cyan-glow: rgba(8, 145, 178, 0.08);
-  --accent-indigo-glow: rgba(79, 70, 229, 0.08);
-  --accent-purple-glow: rgba(124, 58, 237, 0.08);
-  
-  /* Glassmorphism */
-  --glass-bg: rgba(255, 255, 255, 0.75);
-  --glass-border: rgba(15, 23, 42, 0.06);
-  --glass-blur: 16px;
-  
-  --background: var(--bg-primary);
-  --foreground: var(--text-primary);
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
-/* --- Base Body & Resets --- */
-html {
-  scroll-behavior: smooth;
+  --background: #0d0d12;
+  --foreground: #f3f4f6;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--foreground);
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-header);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-/* --- Scrollbar Customization --- */
+/* Base custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
-  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: #0d0d12;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-full);
-  border: 2px solid var(--bg-primary);
+  background: #1f2937;
+  border-radius: 4px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: #374151;
 }
 
-/* --- Glassmorphism Helper Classes --- */
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-}
-
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.glass-card:hover {
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-/* --- Custom Background Mesh Gradients --- */
-.mesh-bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -10;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.mesh-glow-1 {
-  position: absolute;
-  top: -10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80vw;
-  height: 60vh;
-  background: radial-gradient(circle, var(--accent-indigo-glow) 0%, transparent 60%);
-  filter: blur(80px);
-  opacity: 0.8;
-}
-
-.mesh-glow-2 {
-  position: absolute;
-  bottom: 10%;
-  right: -10%;
-  width: 50vw;
-  height: 50vh;
-  background: radial-gradient(circle, var(--accent-cyan-glow) 0%, transparent 70%);
-  filter: blur(100px);
-  opacity: 0.6;
-}
-
-.mesh-glow-3 {
-  position: absolute;
-  top: 40%;
-  left: -20%;
-  width: 60vw;
-  height: 60vh;
-  background: radial-gradient(circle, var(--accent-purple-glow) 0%, transparent 75%);
-  filter: blur(120px);
-  opacity: 0.5;
-}
-
-/* --- Keyframe Animations --- */
-@keyframes border-beam {
-  0% {
-    offset-distance: 0%;
-  }
-  100% {
-    offset-distance: 100%;
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.8;
-    box-shadow: 0 0 15px var(--accent-cyan);
-  }
-}
-
-/* --- Accessibility: Reduced Motion Override --- */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-delay: 0s !important;
-    animation-duration: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0s !important;
-    scroll-behavior: auto !important;
-  }
+/* Keep smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
