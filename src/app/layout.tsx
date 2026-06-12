@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Talha Waheed | AI/ML Engineer",
-  description: "Portfolio of Talha Waheed, Computer Science graduate specializing in AI/ML engineering, data analytics, and Flutter mobile development.",
+  description: "Portfolio of Talha Waheed, Computer Science graduate specializing in AI/ML engineering, data analytics, and Android development.",
 };
 
 export default function RootLayout({
@@ -24,25 +26,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>
-        <nav className="header-nav">
-          <div className="container nav-container">
-            <div className="logo">TW.</div>
-            <div className="nav-links">
-              <a href="#about">About</a>
-              <a href="#skills">Skills</a>
-              <a href="#projects">Projects</a>
-              <a href="#experience">Experience</a>
-              <a href="#contact">Contact</a>
-            </div>
-          </div>
-        </nav>
+      <body className="antialiased bg-[#0d0d12] text-gray-200 selection:bg-cyan-500/30">
+        <Navbar />
         {children}
-        <footer>
-          <div className="container">
-            <p>&copy; {new Date().getFullYear()} Talha Waheed. All rights reserved.</p>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );
