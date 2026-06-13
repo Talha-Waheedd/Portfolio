@@ -16,6 +16,13 @@ body {
   overflow-x: hidden;
 }
 
+/* Hide default cursor on desktop */
+@media (pointer: fine) {
+  body, a, button, input, textarea, select, [role="button"] {
+    cursor: none !important;
+  }
+}
+
 /* Base custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
