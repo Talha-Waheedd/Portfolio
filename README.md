@@ -1,40 +1,130 @@
-<<<<<<< HEAD
-# Portfolio
-=======
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<!-- ─────────────────────────────────────────────────── -->
+<!--  Talha Waheed — Personal Portfolio Website          -->
+<!--  Replace this file with the content below           -->
+<!-- ─────────────────────────────────────────────────── -->
 
-## Getting Started
+<div align="center">
 
-First, run the development server:
+# 🧑‍💻 Talha Waheed — Personal Portfolio
+
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+
+**A modern personal portfolio website built with Next.js and TypeScript**  
+Showcasing my projects in Data Science, Machine Learning, and Android Development
+
+<!-- REPLACE: add your live URL below once deployed to Vercel -->
+<!-- [🌐 Live Demo](https://talha-waheed.vercel.app) -->
+
+</div>
+
+---
+
+## 📌 About This Project
+
+This is my personal developer portfolio — a fully responsive web application
+built with **Next.js 14** and **TypeScript**, designed to showcase my skills,
+projects, and background as a Computer Science student at Sukkur IBA University.
+
+The portfolio highlights my work across:
+- 🤖 Machine Learning & Data Science projects
+- 📱 Android Application Development
+- 💻 Software Engineering & OOP-based solutions
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 14 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS / PostCSS |
+| Report Generation | Python (`generate_report.py`) |
+| Linting | ESLint |
+| Package Manager | npm |
+
+---
+
+## 📁 Project Structure
+
+Portfolio/
+
+├── public/               # Static assets (images, icons, fonts)
+├── src/                  # Main source code
+│   ├── app/              # Next.js App Router pages
+│   ├── components/       # Reusable UI components
+│   └── styles/           # Global CSS / Tailwind config
+├── generate_report.py    # Python script for report generation
+├── next.config.ts        # Next.js configuration
+├── tsconfig.json         # TypeScript configuration
+├── eslint.config.mjs     # ESLint rules
+└── package.json          # Dependencies and scripts
+
+
+---
+
+## 🚀 Run Locally
+
+**Prerequisites:** Node.js 18+ and npm installed
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/Talha-Waheedd/Portfolio.git
+
+# 2. Navigate into the folder
+cd Portfolio
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏗️ Build for Production
 
-## Learn More
+```bash
+# Create optimised production build
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+# Start production server
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ☁️ Deploy on Vercel
 
-## Deploy on Vercel
+The fastest way to deploy this portfolio is via [Vercel](https://vercel.com):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repo to GitHub (already done)
+2. Go to [vercel.com](https://vercel.com) → Import Project → Select this repo
+3. Click **Deploy** — Vercel auto-detects Next.js and builds it
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
->>>>>>> 3673caf (Initial commit from Create Next App)
+<!-- REPLACE: update with your live Vercel URL after deployment -->
+> Live URL: `https://your-portfolio.vercel.app` ← update this after deploying
+
+---
+
+## 👤 About Me
+
+**Talha Waheed** — CS Graduate @ Sukkur IBA University (2022–2026)
+
+- 🎯 Interested in: Data Science · Machine Learning · Android Development
+- 📍 Based in: Sukkur, Sindh, Pakistan
+- 📧 Email: talhawaheed477@gmail.com
+- 🔗 LinkedIn: [talha-waheedd-793489389](https://linkedin.com/in/talha-waheedd-793489389)
+- 🐙 GitHub: [@Talha-Waheedd](https://github.com/Talha-Waheedd)
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
